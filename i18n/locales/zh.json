@@ -1,21 +1,174 @@
 {
-  "email": "电子邮箱",
-  "online": "个人链接",
   "nav": {
-    "title": "FGN",
-    "home": "首页",
-    "about": "关于我们",
-    "members": "成员",
-    "research": "研究方向",
-    "publications": "学术成果",
-    "collaborations": "合作研究"
+    "home": "个人简介",
+    "experience": "个人履历",
+    "publications": "主要成果",
+    "projects": "项目经验",
+    "toolkit": "开源工具"
   },
-  "memberLocations": "成员分布",
-  "memberMap": {
-    "street": "普通地图",
+  "language": {
+    "switchLabel": "切换语言"
+  },
+  "common": {
+    "present": "至今",
+    "authorSeparator": "，",
+    "viewAll": "查看全部",
+    "openMenu": "打开菜单",
+    "taggedWith": "标签“{tag}”：共 {count} 项",
+    "clearFilter": "显示全部",
+    "noResults": "没有找到相关内容。"
+  },
+  "home": {
+    "downloadCv": "简历下载",
+    "research": "我的研究",
+    "interests": "研究兴趣",
+    "education": "教育背景",
+    "recentPublications": "近期成果",
+    "allPublications": "全部成果",
+    "geography": "我的地理足迹",
+    "eyebrow": {
+      "research": "Research",
+      "publications": "Publications",
+      "geography": "Footprints"
+    }
+  },
+  "experience": {
+    "title": "个人履历",
+    "description": "教育背景、工作经历、资格证书与获奖情况。",
+    "education": "教育背景",
+    "work": "工作经历",
+    "skills": "技能",
+    "qualifications": "资格证书",
+    "awards": "获奖情况",
+    "languages": "语言能力",
+    "showDetails": "展开详细介绍",
+    "hideDetails": "收起",
+    "eyebrow": {
+      "education": "Education",
+      "work": "Experience",
+      "qualifications": "Certifications",
+      "awards": "Awards",
+      "skills": "Skills",
+      "languages": "Languages"
+    }
+  },
+  "publications": {
+    "title": "主要成果",
+    "description": "期刊论文、会议论文与专利。",
+    "all": "全部",
+    "featured": "代表作",
+    "abstract": "摘要",
+    "back": "全部成果",
+    "types": {
+      "journal": "期刊论文",
+      "conference": "会议论文",
+      "preprint": "预印本",
+      "patent": "专利",
+      "report": "报告",
+      "whitepaper": "白皮书",
+      "thesis": "学位论文",
+      "book": "专著",
+      "chapter": "图书章节"
+    },
+    "status": {
+      "under-review": "审稿中",
+      "accepted": "已录用",
+      "in-press": "待刊",
+      "working": "工作论文"
+    }
+  },
+  "projects": {
+    "title": "项目经验",
+    "description": "这些年参与过的部分项目。",
+    "back": "全部项目"
+  },
+  "toolkit": {
+    "title": "开源工具",
+    "description": "代码工具箱 | 为科研而生",
+    "back": "全部工具",
+    "onThisPage": "本页目录"
+  },
+  "links": {
+    "pdf": "PDF",
+    "doi": "DOI",
+    "code": "代码",
+    "dataset": "数据",
+    "poster": "海报",
+    "slides": "幻灯片",
+    "video": "视频",
+    "source": "来源",
+    "bibtex": "引用",
+    "website": "网站",
+    "toolkit": "工具",
+    "webgis": "互动看板",
+    "patent-certificate": "专利证书",
+    "land-price-monitoring": "地价监测",
+    "announcement": "实施通知",
+    "news": "新闻稿"
+  },
+  "tags": {
+    "working": "工作成果",
+    "land-use": "土地利用",
+    "master-project": "硕士成果",
+    "white-paper": "白皮书",
+    "electric-vehicle": "电动汽车",
+    "undergraduate": "本科成果",
+    "paid-withdrawal": "有偿退出",
+    "homestead": "宅基地",
+    "ahp": "模糊层次分析法",
+    "real-estate-market": "房地产市场",
+    "big-data": "大数据",
+    "machine-learning": "机器学习",
+    "k-means": "K均值",
+    "state-owned-agricultural-land": "国有农用地",
+    "use-rights": "使用权",
+    "natural-resource-asset-valuation": "自然资源资产评估",
+    "arcgis-toolbox": "ArcGIS 工具箱",
+    "evcs": "电动汽车充电站（EVCS）",
+    "optimal-accessibility": "最优可达性水平（Opt-Acc）",
+    "spatial-configuration": "空间配置",
+    "spatial-planning": "空间规划",
+    "social-equity": "社会公平",
+    "charging-infrastructure": "充电基础设施",
+    "highway-charging": "高速公路充电",
+    "spatial-patterns": "空间格局",
+    "spatial-inequality": "空间分布不平等",
+    "global-comparison": "全球比较分析",
+    "park-charge-ride": "停车-充电-换乘（PCR）服务",
+    "charging-station": "充电站",
+    "metro-station": "地铁站",
+    "parking-lot": "停车场",
+    "accessibility": "可达性",
+    "temporal-analysis": "时序分析",
+    "arcgis-pro": "ArcGIS Pro"
+  },
+  "footer": {
+    "license": "本站内容采用 {license} 许可协议。",
+    "friendLinks": "友情链接"
+  },
+  "error": {
+    "notFound": "页面不存在",
+    "notFoundDescription": "抱歉，没有找到这个页面。",
+    "backHome": "返回首页"
+  },
+  "apa": {
+    "inPress": "待刊",
+    "submitted": "投稿中",
+    "inPreparation": "撰写中",
+    "paperPresentation": "会议论文",
+    "patent": "专利号 {number}"
+  },
+  "search": {
+    "sections": "页面内容"
+  },
+  "map": {
+    "location": "地点",
+    "period": "时间",
+    "streetMap": "普通地图",
     "satellite": "卫星影像",
+    "resetView": "回到默认位置",
     "zoomIn": "放大",
     "zoomOut": "缩小",
-    "home": "回到默认位置"
+    "geovis": "中科星图"
   }
 }

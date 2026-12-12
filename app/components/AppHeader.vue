@@ -1,142 +1,116 @@
 <script setup lang="ts">
-import type {
-  NavigationMenuItem,
-  DropdownMenuItem
-} from '@nuxt/ui'
+import type { DropdownMenuItem, NavigationMenuItem } from '@nuxt/ui'
 
-const props = defineProps<{
-  links: NavigationMenuItem[]
-}>()
+const route = useRoute()
+const { t, locale, locales } = useI18n()
+const { lt } = useLocalized()
+const localePath = useLocalePath()
+const switchLocalePath = useSwitchLocalePath()
+const { data: profile } = useProfile()
 
-const { t, locale, locales, setLocale } = useI18n()
+const open = ref(false)
 
-// Language
-const currentLanguage = computed(() => {
-  const current = locales.value.find(
-    item => (typeof item === 'string'
-      ? item
-      : item.code) === locale.value
-  )
+/** 当前页面是否在某个栏目下（含详情页） */
+function inSection(path: string) {
+  const base = localePath(path)
+  return route.path === base || route.path.startsWith(`${base}/`)
+}
 
-  if (typeof current === 'string') return current
+const items = computed<NavigationMenuItem[]>(() => [{
+  label: t('nav.home'),
+  to: localePath('/'),
+  active: route.path === localePath('/')
+}, {
+  label: t('nav.experience'),
+  to: localePath('/experience'),
+  active: inSection('/experience')
+}, {
+  label: t('nav.publications'),
+  to: localePath('/publications'),
+  active: inSection('/publications')
+}, {
+  label: t('nav.projects'),
+  to: localePath('/projects'),
+  active: inSection('/projects')
+}, {
+  label: t('nav.toolkit'),
+  to: localePath('/toolkit'),
+  active: inSection('/toolkit')
+}])
 
-  return current?.name || locale.value
-})
+/** 语言列表来自 nuxt.config.ts 的 locales */
+const otherLocales = computed(() => locales.value.filter(item => item.code !== locale.value))
+const currentLocaleName = computed(() => locales.value.find(item => item.code === locale.value)?.name ?? locale.value)
 
-// i18n
-const languageItems = computed<DropdownMenuItem[]>(() =>
-  locales.value.map((item) => {
-    const code = typeof item === 'string'
-      ? item
-      : item.code
-
-    const name = typeof item === 'string'
-      ? item
-      : item.name || item.code
-
-    return {
-      label: name,
-      icon: code === locale.value
-        ? 'i-lucide-check'
-        : undefined,
-
-      onSelect: () => {
-        void setLocale(code)
-      }
-    }
-  })
-)
-
-// Small screen
-const mobileItems = computed<DropdownMenuItem[]>(() =>
-  props.links.map(item => ({
-    label: item.label,
-    icon: item.icon,
-    to: item.to
-  }))
-)
+/** 三种及以上语言时用下拉菜单 */
+const localeItems = computed<DropdownMenuItem[]>(() => locales.value.map(item => ({
+  label: item.name ?? item.code,
+  to: switchLocalePath(item.code),
+  // 切换语言的链接已经带好目标语言，不让 ULink 再加当前语言前缀
+  locale: false,
+  active: item.code === locale.value
+})))
 </script>
 
 <template>
-  <header
-    class="sticky top-0 z-50 w-full
-           border-b border-default
-           bg-default
-           shadow-[0_2px_6px_rgba(0,0,0,0.04)]"
+  <UHeader
+    v-model:open="open"
+    :to="localePath('/')"
   >
-    <div
-      class="mx-auto grid h-[76px] max-w-[1600px]
-             grid-cols-[1fr_auto]
-             items-center px-4 sm:px-8
-             xl:grid-cols-[1fr_auto_1fr]"
-    >
-      <!-- Left: mobile -->
-      <NuxtLink
-        to="/"
-        class="text-sm font-semibold
-               tracking-tight text-highlighted
-               xl:invisible"
-      >
-        {{ t('nav.title') }}
-      </NuxtLink>
+    <template #title>
+      <span class="font-serif text-lg font-semibold text-highlighted">{{ lt(profile?.name) }}</span>
+    </template>
 
-      <!-- Middle: navigation -->
-      <UNavigationMenu
-        :items="links"
-        variant="link"
+    <UNavigationMenu
+      :items="items"
+      variant="link"
+    />
+
+    <template #right>
+      <!-- 搜索：大屏显示输入框样式，小屏只显示图标；弹窗见 components/SiteSearch.vue -->
+      <UContentSearchButton
+        :collapsed="false"
+        class="hidden lg:inline-flex"
+      />
+      <UContentSearchButton class="lg:hidden" />
+
+      <!-- 只有两种语言：一键切换到另一种 -->
+      <UButton
+        v-if="otherLocales.length === 1"
+        :to="switchLocalePath(otherLocales[0]!.code)"
+        :locale="false"
+        :label="otherLocales[0]!.name ?? otherLocales[0]!.code"
+        :lang="otherLocales[0]!.language"
+        :aria-label="t('language.switchLabel')"
+        icon="i-lucide-languages"
         color="neutral"
-        class="hidden xl:flex"
-        :ui="{
-          link: 'px-3 py-2 text-sm font-medium',
-          linkLeadingIcon: 'hidden'
-        }"
+        variant="ghost"
       />
 
-      <!-- Right: langguage and search -->
-      <div
-        class="flex items-center justify-end
-               gap-1 sm:gap-2"
+      <UDropdownMenu
+        v-else-if="otherLocales.length > 1"
+        :items="localeItems"
+        :content="{ align: 'end' }"
       >
-        <!-- Search -->
-        <UContentSearchButton
+        <UButton
+          :label="currentLocaleName"
+          :aria-label="t('language.switchLabel')"
+          icon="i-lucide-languages"
+          trailing-icon="i-lucide-chevron-down"
           color="neutral"
           variant="ghost"
-          size="lg"
-          tooltip
         />
+      </UDropdownMenu>
 
-        <!-- Dark -->
-        <ColorModeButton />
+      <UColorModeButton />
+    </template>
 
-        <!-- Language -->
-        <UDropdownMenu
-          :items="languageItems"
-          :content="{ align: 'end' }"
-        >
-          <UButton
-            color="neutral"
-            variant="ghost"
-            icon="i-lucide-globe"
-            trailing-icon="i-lucide-chevron-down"
-            :label="currentLanguage"
-            class="text-sm"
-          />
-        </UDropdownMenu>
-
-        <!-- Small screen -->
-        <UDropdownMenu
-          :items="mobileItems"
-          :content="{ align: 'end' }"
-        >
-          <UButton
-            color="neutral"
-            variant="ghost"
-            icon="i-lucide-menu"
-            aria-label="Open navigation menu"
-            class="xl:hidden"
-          />
-        </UDropdownMenu>
-      </div>
-    </div>
-  </header>
+    <template #body>
+      <UNavigationMenu
+        :items="items"
+        orientation="vertical"
+        class="-mx-2.5"
+      />
+    </template>
+  </UHeader>
 </template>

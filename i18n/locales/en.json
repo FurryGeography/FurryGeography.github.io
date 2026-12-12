@@ -1,21 +1,174 @@
 {
-  "email": "Email",
-  "online": "Online",
   "nav": {
-    "title": "FGN",
-    "home": "Home",
-    "about": "About",
-    "members": "Members",
-    "research": "Research",
+    "home": "Bio",
+    "experience": "Experience",
     "publications": "Publications",
-    "collaborations": "Collaborations"
+    "projects": "Projects",
+    "toolkit": "Toolkit"
   },
-  "memberLocations": "Member locations",
-  "memberMap": {
-    "street": "Street map",
+  "language": {
+    "switchLabel": "Switch language"
+  },
+  "common": {
+    "present": "Present",
+    "authorSeparator": ", ",
+    "viewAll": "View all",
+    "openMenu": "Open menu",
+    "taggedWith": "Tag “{tag}”: {count} item(s)",
+    "clearFilter": "Show all",
+    "noResults": "Nothing found."
+  },
+  "home": {
+    "downloadCv": "Download CV",
+    "research": "My Research",
+    "interests": "Interests",
+    "education": "Education",
+    "recentPublications": "Recent Publications",
+    "allPublications": "All publications",
+    "geography": "My Geography",
+    "eyebrow": {
+      "research": "Research",
+      "publications": "Publications",
+      "geography": "Footprints"
+    }
+  },
+  "experience": {
+    "title": "Experience",
+    "description": "Education, work, qualifications and awards.",
+    "education": "Education",
+    "work": "Work",
+    "skills": "Skills",
+    "qualifications": "Qualifications",
+    "awards": "Awards",
+    "languages": "Languages",
+    "showDetails": "Show details",
+    "hideDetails": "Hide details",
+    "eyebrow": {
+      "education": "Academic",
+      "work": "Career",
+      "qualifications": "Credentials",
+      "awards": "Recognition",
+      "skills": "Toolbox",
+      "languages": "Communication"
+    }
+  },
+  "publications": {
+    "title": "Publications",
+    "description": "Journal articles, conference papers and patents.",
+    "all": "All",
+    "featured": "Featured",
+    "abstract": "Abstract",
+    "back": "All publications",
+    "types": {
+      "journal": "Journal Article",
+      "conference": "Conference Paper",
+      "preprint": "Preprint",
+      "patent": "Patent",
+      "report": "Report",
+      "whitepaper": "White Paper",
+      "thesis": "Thesis",
+      "book": "Book",
+      "chapter": "Book Chapter"
+    },
+    "status": {
+      "under-review": "Under Review",
+      "accepted": "Accepted",
+      "in-press": "In Press",
+      "working": "Working Paper"
+    }
+  },
+  "projects": {
+    "title": "Projects",
+    "description": "A selection of projects I have worked on over the years.",
+    "back": "All projects"
+  },
+  "toolkit": {
+    "title": "Research Toolkit",
+    "description": "Code toolkits for research.",
+    "back": "All toolkits",
+    "onThisPage": "On this page"
+  },
+  "links": {
+    "pdf": "PDF",
+    "doi": "DOI",
+    "code": "Code",
+    "dataset": "Dataset",
+    "poster": "Poster",
+    "slides": "Slides",
+    "video": "Video",
+    "source": "Source",
+    "bibtex": "Cite",
+    "website": "Website",
+    "toolkit": "Toolkit",
+    "webgis": "WebGIS",
+    "patent-certificate": "Patent Certificate",
+    "land-price-monitoring": "Results",
+    "announcement": "Announcement",
+    "news": "News"
+  },
+  "tags": {
+    "working": "Working",
+    "land-use": "Land Use",
+    "master-project": "Master Project",
+    "white-paper": "White Paper",
+    "electric-vehicle": "Electric Vehicle",
+    "undergraduate": "Undergraduate",
+    "paid-withdrawal": "Paid withdrawal",
+    "homestead": "Homestead",
+    "ahp": "Analytic Hierarchy Process",
+    "real-estate-market": "Real estate market",
+    "big-data": "Big data",
+    "machine-learning": "Machine learning",
+    "k-means": "K-means",
+    "state-owned-agricultural-land": "State-owned agricultural land",
+    "use-rights": "Use rights",
+    "natural-resource-asset-valuation": "Natural resource asset valuation",
+    "arcgis-toolbox": "ArcGIS Toolbox",
+    "evcs": "Electric vehicle charging station (EVCS)",
+    "optimal-accessibility": "Optimal level of Accessibility (Opt-Acc)",
+    "spatial-configuration": "Spatial configuration",
+    "spatial-planning": "Spatial planning",
+    "social-equity": "Social equity",
+    "charging-infrastructure": "Charging infrastructure",
+    "highway-charging": "Highway charging",
+    "spatial-patterns": "Spatial patterns",
+    "spatial-inequality": "Spatial distributional inequality",
+    "global-comparison": "Global comparative analysis",
+    "park-charge-ride": "Park-charge-ride (PCR) service",
+    "charging-station": "Charging station",
+    "metro-station": "Metro station",
+    "parking-lot": "Parking lots",
+    "accessibility": "Accessibility",
+    "temporal-analysis": "Temporal analysis",
+    "arcgis-pro": "ArcGIS Pro"
+  },
+  "footer": {
+    "license": "Content licensed under {license}.",
+    "friendLinks": "Friends"
+  },
+  "error": {
+    "notFound": "Page not found",
+    "notFoundDescription": "Sorry, this page could not be found.",
+    "backHome": "Back to home"
+  },
+  "apa": {
+    "inPress": "in press",
+    "submitted": "Manuscript submitted for publication",
+    "inPreparation": "Manuscript in preparation",
+    "paperPresentation": "Paper presentation",
+    "patent": "Patent No. {number}"
+  },
+  "search": {
+    "sections": "Sections"
+  },
+  "map": {
+    "location": "Location",
+    "period": "Period",
+    "streetMap": "Street map",
     "satellite": "Satellite",
+    "resetView": "Reset map view",
     "zoomIn": "Zoom in",
     "zoomOut": "Zoom out",
-    "home": "Reset map view"
+    "geovis": "Geovisearth"
   }
 }

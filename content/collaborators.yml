@@ -1,0 +1,81 @@
+# 合作者名录
+#
+# 键是作者 ID，在论文的 authors 列表里引用（例如 `authors: [me, chengxiang-zhuge]`）。
+# 本人统一写 `me`，姓名取自 profile.yml，不需要写在这里。
+#
+# 每人只有两个字段：
+#   name  姓名。所有语言相同就直接写字符串；否则写 { en, zh }，缺少的语言回退到英文。
+#   link  可选。填了之后，作者列表里这个人的名字会显示成超链接。
+#
+# 例：
+#   chengxiang-zhuge:
+#     name: { en: Chengxiang Zhuge, zh: 诸葛承祥 }
+#     link: https://example.com/profile
+
+people:
+  binru-wei:
+    name: { en: Binru Wei, zh: 魏彬如 }
+
+  chengxiang-zhuge:
+    name: { en: Chengxiang Zhuge, zh: 诸葛承祥 }
+    link: https://scholar.google.com/citations?user=Oz6PhQcAAAAJ
+
+  ding-chen:
+    name: { en: Ding Chen, zh: 陈鼎 }
+
+  hua-guo:
+    name: { en: Hua Guo, zh: 郭华 }
+
+  jiabao-zhao:
+    name: Jiabao Zhao
+
+  jiaxing-liu:
+    name: { en: Jiaxing Liu, zh: 刘佳兴 }
+
+  jing-zhang:
+    name: { en: Jing Zhang, zh: 张静 }
+
+  justin-tang:
+    name: Justin Hayse Chiwing G. Tang
+    link: https://scholar.google.com/citations?user=SWWBtbwAAAAJ
+
+  mingjia-he:
+    name: Mingjia He
+
+  mingming-guan:
+    name: { en: Mingming Guan, zh: 管明明 }
+    link: https://scholar.google.com/citations?user=e79IzCUAAAAJ
+
+  qin-wang:
+    name: { en: Qin Wang, zh: 王琴 }
+
+  ruichen-ma:
+    name: { en: Ruichen Ma, zh: 马瑞晨 }
+    link: https://scholar.google.com/citations?user=lUYaTRIAAAAJ
+
+  shibing-pan:
+    name: { en: Shibing Pan, zh: 潘世炳 }
+
+  siyu-chen:
+    name: { en: Siyu Chen, zh: 陈思宇 }
+
+  xiaofang-liu:
+    name: { en: Xiaofang Liu, zh: 刘小方 }
+
+  xiaoming-lei:
+    name: { en: Xiaoming Lei, zh: 雷小明 }
+
+  xiong-yang:
+    name: { en: Xiong Yang, zh: 杨雄 }
+
+  xuefeng-wu:
+    name: { en: Xuefeng Wu, zh: 吴学锋 }
+
+  yang-luo:
+    name: { en: Yang Luo, zh: 骆阳 }
+
+  yuan-li:
+    name: Yuan Li
+
+  zhenhan-peng:
+    name: { en: Zhenhan Peng, zh: 彭斟涵 }
