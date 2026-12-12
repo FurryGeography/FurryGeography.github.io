@@ -1,11 +1,17 @@
+<script setup lang="ts">
+const links = useNavLinks()
+</script>
+
 <template>
-  <div>
-    <AppHeader />
+  <div class="min-h-screen">
+    <!-- Wide navigation -->
+    <AppHeader :links="links" />
 
-    <UMain>
+    <!-- Context -->
+    <UContainer class="sm:border-x border-default">
       <slot />
-    </UMain>
 
-    <AppFooter />
+      <AppFooter />
+    </UContainer>
   </div>
 </template>

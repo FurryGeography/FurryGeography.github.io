@@ -3,35 +3,23 @@
 
 @source "../../../content/**/*";
 
-/*
- * 字体：正文无衬线体，标题衬线体（英文 Source Serif 4，中文思源宋体 Noto Serif SC）。
- * 字体文件由 @nuxt/fonts 下载后放在本站 /_fonts 下，访客不需要访问 Google。
- */
 @theme static {
-  --font-sans: 'Public Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
-  --font-serif: 'Source Serif 4', 'Noto Serif SC', 'Songti SC', 'STSong', serif;
+  --font-sans: 'Public Sans', sans-serif;
+  --font-serif: 'Instrument Serif', serif;
 }
 
-@layer base {
-  h1,
-  h2,
-  h3 {
-    font-family: var(--font-serif);
+:root {
+  --ui-container: var(--container-4xl);
+
+  ::selection {
+    color: #282a30;
+    background-color: #c8c8c8;
   }
 }
 
-/*
- * 主色（app.config.ts 的 ui.colors.primary）在浅色模式下取 700 号色，深色模式取 400 号色，
- * 保证链接、按钮文字和背景有足够对比度。
- */
-:root {
-  --ui-primary: var(--ui-color-primary-700);
-}
-
 .dark {
-  --ui-primary: var(--ui-color-primary-400);
-  --ui-bg: var(--ui-color-neutral-950);
-  --ui-bg-muted: var(--ui-color-neutral-900);
-  --ui-bg-elevated: var(--ui-color-neutral-900);
-  --ui-bg-accented: var(--ui-color-neutral-800);
+  ::selection {
+    color: #ffffff;
+    background-color: #474747;
+  }
 }

@@ -1,52 +1,43 @@
 <script setup lang="ts">
 import type { NuxtError } from '#app'
 
-const props = defineProps<{
+defineProps<{
   error: NuxtError
 }>()
 
-const { t } = useI18n()
-const localePath = useLocalePath()
-
-await useProfile()
-await useCollaborators()
-
-const i18nHead = useLocaleHead()
-
 useHead({
   htmlAttrs: {
-    lang: () => i18nHead.value.htmlAttrs.lang,
-    dir: () => i18nHead.value.htmlAttrs.dir
+    lang: 'en'
   }
 })
 
-const isNotFound = computed(() => props.error.statusCode === 404)
-
 useSeoMeta({
-  title: () => (isNotFound.value ? t('error.notFound') : props.error.statusMessage)
+  title: 'Page not found',
+  description: 'We are sorry but this page could not be found.'
 })
 
-const uiLocale = useUiLocale()
+const navLinks = useNavLinks()
 </script>
 
 <template>
-  <UApp :locale="uiLocale">
-    <SiteSearch />
-
-    <AppHeader />
+  <UApp>
+    <AppHeader :links="navLinks" />
 
     <UMain>
       <UContainer>
         <UPage>
-          <UError
-            :error="isNotFound ? { statusCode: 404, statusMessage: t('error.notFound'), message: t('error.notFoundDescription') } : error"
-            :clear="{ label: t('error.backHome') }"
-            :redirect="localePath('/')"
-          />
+          <UError :error="error" />
         </UPage>
       </UContainer>
     </UMain>
 
     <AppFooter />
+
+    <ClientOnly>
+      <LazyUContentSearch
+        :links="navLinks"
+        :fuse="{ resultLimit: 42 }"
+      />
+    </ClientOnly>
   </UApp>
 </template>
