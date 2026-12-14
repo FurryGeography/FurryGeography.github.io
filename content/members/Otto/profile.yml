@@ -1,0 +1,50 @@
+group: "researcher"
+
+givenName: "Yun"
+familyName: "Niu"
+displayName:
+  zh: "牛云"
+
+nickname:
+  en: "Otto"
+  zh: "奥托"
+
+# Optional: coordinates, email, links, photo and cv
+# Add only information intended for public display.
+
+role:
+  en: "Master's Student"
+  zh: "硕士研究生"
+
+affiliation:
+  en: "College of Oceanography, Hohai University"
+  zh: "河海大学海洋学院"
+
+summary:
+  en: "From GIS to ocean science and AI."
+  zh: "从GIS一路学到了海洋科学和AI。"
+
+interests:
+  en: "GIS, Spatial Analysis, ENSO Prediction, Deep Learning, Data Assimilation, Air–Sea Interactions"
+  zh: "地理信息科学、空间分析、ENSO预测、深度学习、数据同化、海气相互作用"
+
+bio:
+  en: |
+    Hi, I'm Otto! I studied GIS at Huazhong Agricultural University and am now a master's student at 
+    Hohai University's College of Oceanography. These days, I'm working on ENSO prediction, 
+    trying to use deep learning to help dynamical models make better predictions.
+
+    Besides science, I'm really into the humanities and social sciences, especially history, politics, 
+    geography and maps. I'd love to travel around the world, see how people live in different places, 
+    and, of course, eat lots of good food. I'm quite the foodie!
+
+    I'm also a furry, and I'm curious to see what the furry community looks like through the lens of geography.
+
+  zh: |
+    你好呀，我是Otto，也可以叫我奥托！本科在华中农业大学学GIS，现在在河海大学海洋学院读研。
+    目前主要在做ENSO预测，研究怎么用深度学习让动力模式预测得更准一些。
+
+    平时除了搞科研，也很喜欢人文社科，尤其是历史、政治、地理和地图。很想有机会到世界各地走走看看，
+    了解不同地方的人和生活。当然，作为一个武汉好吃佬，到处旅游自然也少不了到处吃吃喝喝！
+
+    同时也是一只福瑞，挺好奇从地理学的角度看，我们这个圈子会是什么样子的。
