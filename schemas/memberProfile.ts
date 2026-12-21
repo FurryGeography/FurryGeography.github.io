@@ -51,6 +51,11 @@ export const memberProfileSchema = z.object({
     longitude: z.number().min(-180).max(180)
   }).optional(),
 
+  // Map marker colour; when omitted, it is taken from the photo
+  mapColor: z.string()
+    .regex(/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i)
+    .optional(),
+
   // External profile
   profileUrl: z.string().url().optional()
 })

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import 'leaflet/dist/leaflet.css'
+import { getAvatarColor } from '~/utils/avatarColor'
 
 interface MapMember {
   latitude: number
@@ -8,7 +9,11 @@ interface MapMember {
   name: string
   href: string
   external: boolean
+  photo?: string
+  color?: string
 }
+
+const DEFAULT_MARKER_COLOR = '#146858'
 
 const props = defineProps<{ members: MapMember[] }>()
 const { t, locale } = useI18n()
@@ -37,6 +42,19 @@ function createMemberLinks(people: MapMember[]) {
   }
 
   return container
+}
+
+// A colour set in profile.yml wins; otherwise the first usable photo decides.
+// Members sharing a point share one marker, so the first member's colour is used.
+async function resolveMarkerColor(people: MapMember[]) {
+  for (const member of people) {
+    if (member.color) return member.color
+
+    if (member.photo) {
+      const color = await getAvatarColor(member.photo)
+      if (color) return color
+    }
+  }
 }
 
 onMounted(async () => {
@@ -121,9 +139,13 @@ onMounted(async () => {
         radius: 8,
         color: '#fff',
         weight: 2,
-        fillColor: '#146858',
+        fillColor: DEFAULT_MARKER_COLOR,
         fillOpacity: 1
       }).addTo(markers)
+
+      void resolveMarkerColor(people).then((color) => {
+        if (color && !disposed) marker.setStyle({ fillColor: color })
+      })
 
       const label = createMemberLinks(people)
       L.DomEvent.disableClickPropagation(label)

@@ -17,6 +17,9 @@ displayName:
 #   latitude: 35.9606
 #   longitude: -83.9207
 
+# Map dot colour is optional, default is picked from the photo
+# mapColor: "#146858"
+
 # Links and email are optional
 # email: "researcher@example.com"
 # links:

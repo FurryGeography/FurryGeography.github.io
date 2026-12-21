@@ -19,6 +19,15 @@ export default defineNuxtConfig({
 
   css: ['~/assets/css/main.css'],
 
+  // GitHub Pages has no server, so the icon API (/api/_nuxt_icon) does not
+  // exist there. Bundle every icon named in the pages and content into the
+  // client, so icons still show after navigating between pages.
+  icon: {
+    clientBundle: {
+      scan: true
+    }
+  },
+
   content: {
     experimental: {
       sqliteConnector: 'native'

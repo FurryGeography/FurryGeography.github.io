@@ -61,7 +61,11 @@ const mappedMembers = computed(() => {
       slug: member.slug,
       name: formatMemberHeading(member, locale.value) || member.slug,
       href: member.profileUrl || localePath(`/members/${member.slug}`),
-      external: Boolean(member.profileUrl)
+      external: Boolean(member.profileUrl),
+      photo: member.photo
+        ? `/member-assets/${member.slug}/${member.photo}`
+        : undefined,
+      color: member.mapColor || undefined
     }]
   })
 })
